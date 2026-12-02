@@ -1,0 +1,15 @@
+stages:
+  - test
+  - build
+
+unit_test:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - python -m unittest discover -s app -p "test_*.py" -v
+
+docker_build:
+  stage: build
+  image: docker:27
+  script:
+    - docker build -t ops-lab:ci ./app
