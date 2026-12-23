@@ -6,7 +6,7 @@ Hands-on lab focused on **Junior Ops / DevOps** workflows: container builds, CI/
 - **Application:** Lightweight Python HTTP service (`/health` and `/ready` endpoints for operational and probe checks)
 - **Containers:** Docker (non-root user, port `8080`)
 - **CI/CD:** GitLab CI (`.gitlab-ci.yml`)
-- **IaC:** Terraform (AWS) — planned, see roadmap
+- **IaC:** Terraform (AWS) — lab module in `terraform/aws-lab` (VPC, S3, IAM, EC2), locally validated
 - **Kubernetes & GitOps:** Helm chart (`charts/payment-service`) + ArgoCD application manifest (`gitops/argocd-app.yaml`)
 - **Operations & On-call:** Runbooks under `docs/runbooks/` — planned, see roadmap
 
@@ -35,5 +35,5 @@ curl http://localhost:8080/ready
 ## Implementation Roadmap
 - [x] **Phase 1:** Base service, unit tests, `Dockerfile`, and `.gitlab-ci.yml`
 - [x] **Phase 2:** Helm chart and ArgoCD application manifest
-- [ ] **Phase 3:** AWS infrastructure foundation with Terraform
+- [x] **Phase 3:** AWS infrastructure foundation with Terraform (`terraform/aws-lab`, locally validated; not deployed)
 - [ ] **Phase 4:** On-call runbooks and incident troubleshooting notes
